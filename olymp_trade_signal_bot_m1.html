@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090f1d">
+<title>Olymp Trade Signal Bot M1</title>
+<style>
+:root{--bg:#090f1d;--panel:#111a2b;--panel2:#0d1626;--line:#22304a;--text:#edf3ff;--muted:#91a0b9;--green:#20d69a;--red:#ff647c;--yellow:#f4c65e;--blue:#72a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#172743 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#20d69a,#3988ff);display:grid;place-items:center;font-weight:900;color:#06111d}.brand h1{font-size:18px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.badge{border:1px solid #6d5524;color:var(--yellow);background:#2a2111;padding:7px 10px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.card{background:linear-gradient(180deg,rgba(19,29,47,.98),rgba(13,22,38,.98));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0002}.card h2{font-size:14px;color:#c8d5eb;margin:0 0 15px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.pair{font-size:23px;font-weight:800;letter-spacing:.02em}.pill{background:#1b2940;border:1px solid #2b3b59;padding:6px 10px;border-radius:9px;font-size:12px}
+.signal{margin-top:15px;border-radius:15px;padding:18px;background:#172438;border:1px solid #2b3d5a;text-align:center}.signal .label{font-size:12px;color:var(--muted);letter-spacing:.12em}.signal .value{font-size:32px;font-weight:900;margin:4px 0;color:var(--yellow)}.signal .desc{font-size:12px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.metric{background:#0c1524;border:1px solid var(--line);border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;margin-top:5px;font-size:17px}
+.timer{font-size:36px;font-weight:850;letter-spacing:.04em}.timer-note{font-size:12px;color:var(--muted)}.progress{height:7px;background:#26344b;border-radius:9px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#20d69a,#72a7ff);transition:width .3s}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}select,button{border:1px solid var(--line);background:#0c1524;color:var(--text);padding:10px 12px;border-radius:10px;font:inherit}button{cursor:pointer;background:#1c3150}button:hover{border-color:var(--blue)}
+.notice{margin-top:16px;padding:13px 14px;border-radius:12px;background:#2a2111;border:1px solid #6d5524;color:#f2d99b;font-size:12px}
+.list{display:grid;gap:9px}.list div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #202d43;padding:9px 0;font-size:13px}.list div:last-child{border:0}.footer{text-align:center;color:#667792;font-size:11px;margin:20px 0 5px}
+@media(max-width:760px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.badge{max-width:145px;text-align:center}.metrics{grid-template-columns:repeat(3,1fr)}.card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">M1</div><div><h1>OLYMP TRADE SIGNAL BOT</h1><p>Price Action · Candlestick · 1 Menit</p></div></div>
+    <div class="badge">MODE DEMO · DATA BELUM TERHUBUNG</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="row"><h2>MONITOR PASAR</h2><span class="pill">TIMEFRAME M1</span></div>
+      <div class="row"><div><div class="muted" style="font-size:12px">PAIR PILIHAN</div><div class="pair" id="pairTitle">EUR/USD</div></div><div class="pill">Expiry 1 menit</div></div>
+      <div class="signal">
+        <div class="label">STATUS SINYAL</div>
+        <div class="value" id="signalValue">WAIT</div>
+        <div class="desc" id="signalReason">Menunggu koneksi data candle real-time.</div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><small>CONFIDENCE</small><strong id="confidence">—</strong></div>
+        <div class="metric"><small>ENTRY</small><strong>Detik 00</strong></div>
+        <div class="metric"><small>ANALISIS</small><strong>M1</strong></div>
+      </div>
+      <div class="notice"><b>Catatan:</b> Ini adalah dashboard awal. Belum ada sinyal trading sungguhan karena feed harga Olymp Trade belum dihubungkan. Jangan gunakan status demo untuk membuka transaksi.</div>
+    </section>
+
+    <aside class="card">
+      <h2>HITUNG MUNDUR CANDLE</h2>
+      <div class="row"><div><div class="timer" id="countdown">00:00</div><div class="timer-note">Menuju pergantian candle M1 berikutnya</div></div><span class="pill" id="clock">--:--:--</span></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <h2 style="margin-top:23px">PENGATURAN</h2>
+      <div class="controls">
+        <select id="pairSelect" aria-label="Pilih pasangan"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>EUR/JPY</option></select>
+        <button id="refreshBtn">Perbarui tampilan</button>
+      </div>
+      <h2 style="margin-top:24px">METODE ANALISIS</h2>
+      <div class="list">
+        <div><span>Struktur harga</span><b>Aktif saat feed tersedia</b></div>
+        <div><span>Support / Resistance</span><b>Aktif saat feed tersedia</b></div>
+        <div><span>Rejection &amp; momentum</span><b>Aktif saat feed tersedia</b></div>
+        <div><span>Pola candlestick</span><b>Aktif saat feed tersedia</b></div>
+        <div><span>Indikator teknikal</span><b style="color:var(--red)">Tidak digunakan</b></div>
+      </div>
+    </aside>
+  </main>
+  <div class="footer">Dashboard prototipe · Sinyal bukan jaminan hasil · Uji di akun demo terlebih dahulu</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){
+  const now=new Date(), sec=now.getSeconds(), left=60-sec;
+  $('countdown').textContent='00:'+String(left===60?0:left).padStart(2,'0');
+  $('clock').textContent=now.toLocaleTimeString('id-ID',{hour12:false});
+  $('bar').style.width=((sec/60)*100)+'%';
+}
+$('pairSelect').addEventListener('change',e=>{$('pairTitle').textContent=e.target.value;$('signalValue').textContent='WAIT';$('confidence').textContent='—';$('signalReason').textContent='Menunggu koneksi data candle real-time.'});
+$('refreshBtn').addEventListener('click',()=>{tick();$('signalValue').textContent='WAIT';$('confidence').textContent='—';$('signalReason').textContent='Belum ada feed candle real-time yang terhubung.'});
+tick();setInterval(tick,250);
+</script>
+</body>
+</html>
