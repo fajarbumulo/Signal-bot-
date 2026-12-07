@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090f1d"><title>Olymp Trade Signal Bot M1</title>
+<style>
+:root{--bg:#090f1d;--panel:#111a2b;--line:#22304a;--text:#edf3ff;--muted:#91a0b9;--green:#20d69a;--red:#ff647c;--yellow:#f4c65e;--blue:#72a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#172743 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#20d69a,#3988ff);display:grid;place-items:center;font-weight:900;color:#06111d}.brand h1{font-size:18px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.badge{border:1px solid #6d5524;color:var(--yellow);background:#2a2111;padding:7px 10px;border-radius:30px;font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:1.25fr .9fr;gap:16px}.card{background:linear-gradient(180deg,rgba(19,29,47,.98),rgba(13,22,38,.98));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0002}.card h2{font-size:14px;color:#c8d5eb;margin:0 0 15px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.pair{font-size:22px;font-weight:800}.pill{background:#1b2940;border:1px solid #2b3b59;padding:6px 10px;border-radius:9px;font-size:12px}
+.signal{margin-top:15px;border-radius:15px;padding:18px;background:#172438;border:1px solid #2b3d5a;text-align:center}.signal .label{font-size:12px;color:var(--muted);letter-spacing:.12em}.signal .value{font-size:32px;font-weight:900;margin:4px 0;color:var(--yellow)}.signal .desc{font-size:12px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.metric{background:#0c1524;border:1px solid var(--line);border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;margin-top:5px;font-size:17px}
+.timer{font-size:36px;font-weight:850;letter-spacing:.04em}.timer-note{font-size:12px;color:var(--muted)}.progress{height:7px;background:#26344b;border-radius:9px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#20d69a,#72a7ff);transition:width .3s}
+select,button{width:100%;border:1px solid var(--line);background:#0c1524;color:var(--text);padding:11px 12px;border-radius:10px;font:inherit}button{cursor:pointer;background:#1c3150;margin-top:10px}.notice{margin-top:16px;padding:13px 14px;border-radius:12px;background:#2a2111;border:1px solid #6d5524;color:#f2d99b;font-size:12px}.list{display:grid;gap:9px}.list div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #202d43;padding:9px 0;font-size:13px}.list div:last-child{border:0}.footer{text-align:center;color:#667792;font-size:11px;margin:20px 0 5px}
+@media(max-width:760px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.badge{max-width:145px;text-align:center}.metrics{grid-template-columns:repeat(3,1fr)}.card{padding:15px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">M1</div><div><h1>OLYMP TRADE SIGNAL BOT</h1><p>Price Action · Candlestick · 1 Menit</p></div></div><div class="badge">MODE SINYAL · DEMO</div></header>
+<main class="grid">
+<section class="card"><div class="row"><h2>MONITOR PASAR</h2><span class="pill">TIMEFRAME M1</span></div>
+<div class="muted" style="font-size:12px">ASET DIPILIH</div><div class="row"><div class="pair" id="pairTitle">Asia Composite Index</div><span class="pill" id="ticker">ASIA_X</span></div>
+<div class="signal"><div class="label">STATUS SINYAL</div><div class="value" id="signalValue">WAIT</div><div class="desc" id="signalReason">Menunggu koneksi data candle real-time.</div></div>
+<div class="metrics"><div class="metric"><small>CONFIDENCE</small><strong id="confidence">—</strong></div><div class="metric"><small>ENTRY</small><strong>Detik 00</strong></div><div class="metric"><small>EXPIRY</small><strong>1 Menit</strong></div></div>
+<div class="notice"><b>Penting:</b> Dashboard ini belum menerima feed harga Olymp Trade dan belum menghasilkan sinyal trading sungguhan. WAIT adalah status aman sementara, bukan rekomendasi pasar. Jangan gunakan untuk transaksi uang nyata sebelum data, waktu candle, dan hasil sinyal diuji.</div></section>
+<aside class="card"><h2>PILIH ASET OLYMP TRADE</h2><select id="assetSelect" aria-label="Pilih aset">
+<optgroup label="Indeks Komposit"><option value="ASIA_X" selected>Asia Composite Index</option><option value="EUROPE_X">Europe Composite Index</option><option value="COMMODITY_X">Commodity Composite Index</option><option value="CRYPTO_X">Crypto Composite Index</option><option value="METAL_X">Metal Composite Index</option><option value="OIL_X">Oil Composite Index</option></optgroup>
+<optgroup label="Indeks & Saham"><option value="NASDAQ">NASDAQ</option><option value="SP500">S&amp;P 500</option><option value="DAX">DAX</option><option value="NIKKEI">Nikkei 225</option><option value="HANGSENG">Hang Seng Index</option></optgroup>
+<optgroup label="Forex"><option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option><option value="USDJPY">USD/JPY</option><option value="AUDUSD">AUD/USD</option><option value="EURJPY">EUR/JPY</option><option value="GBPJPY">GBP/JPY</option></optgroup>
+<optgroup label="Forex OTC"><option value="EURUSD_OTC">EUR/USD OTC</option><option value="GBPUSD_OTC">GBP/USD OTC</option><option value="USDJPY_OTC">USD/JPY OTC</option></optgroup>
+</select><button id="refreshBtn">Perbarui tampilan</button>
+<h2 style="margin-top:23px">HITUNG MUNDUR CANDLE</h2><div class="row"><div><div class="timer" id="countdown">00:00</div><div class="timer-note">Menuju candle M1 berikutnya</div></div><span class="pill" id="clock">--:--:--</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<h2 style="margin-top:23px">METODE ANALISIS</h2><div class="list"><div><span>Struktur & arah harga</span><b>Price Action</b></div><div><span>Support / Resistance</span><b>Harga</b></div><div><span>Rejection & momentum</span><b>Candle</b></div><div><span>Pola candlestick</span><b>OHLC</b></div><div><span>Indikator teknikal</span><b style="color:var(--red)">Tidak digunakan</b></div></div></aside></main>
+<div class="footer">Versi dashboard awal · Daftar aset perlu dicocokkan dengan aset yang tersedia di akun dan mode trading Anda.</div></div>
+<script>
+const $=id=>document.getElementById(id);
+function updateAsset(){const o=$('assetSelect').selectedOptions[0];$('pairTitle').textContent=o.textContent;$('ticker').textContent=$('assetSelect').value;$('signalValue').textContent='WAIT';$('confidence').textContent='—';$('signalReason').textContent='Menunggu koneksi data candle real-time.'}
+function tick(){const d=new Date(),s=d.getSeconds(),left=60-s;$('countdown').textContent='00:'+String(left===60?0:left).padStart(2,'0');$('clock').textContent=d.toLocaleTimeString('id-ID',{hour12:false});$('bar').style.width=(s/60*100)+'%'}
+$('assetSelect').addEventListener('change',updateAsset);$('refreshBtn').addEventListener('click',()=>{tick();updateAsset()});tick();setInterval(tick,250);
+</script></body></html>
